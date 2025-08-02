@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sentence Analyzer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    textarea {
+      width: 100%;
+      height: 100px;
+      margin-bottom: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Sentence Analyzer</h2>
+  <p>Enter a sentence that ends with a period <code>(.)</code>:</p>
+
+  <textarea id="sentenceInput" placeholder="Type your sentence here..."></textarea>
+  <br>
+  <button onclick="analyzeSentence()">Analyze</button>
+
+  <div class="result" id="result"></div>
+
+  <script>
+    function analyzeSentence() {
+      const input = document.getElementById("sentenceInput").value;
+
+      // Check if sentence ends with a period
+      if (!input.endsWith(".")) {
+        alert("Please end the sentence with a period.");
+        return;
+      }
+
+      let length = 0;
+      let words = 0;
+      let vowels = 0;
+      const vowelsList = ['a', 'e', 'i', 'o', 'u'];
+
+      // Loop character by character
+      for (let i = 0; i < input.length; i++) {
+        const char = input[i];
+        length++;
+
+        // Count vowels
+        if (vowelsList.includes(char.toLowerCase())) {
+          vowels++;
+        }
+
+        // Count words
+        if ((i === 0 && char !== ' ') || (char !== ' ' && input[i - 1] === ' ')) {
+          words++;
+        }
+      }
+
+      document.getElementById("result").innerHTML = `
+        <p><strong>Length:</strong> ${length} characters</p>
+        <p><strong>Words:</strong> ${words}</p>
+        <p><strong>Vowels:</strong> ${vowels}</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
